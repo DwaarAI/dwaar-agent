@@ -22,14 +22,10 @@ answer 401, use the `dwaar-connect` skill first.
 
 ## 1. Find this repository in Dwaar
 
-1. Read the remote and the current version:
-   `git remote get-url origin`, `git rev-parse --abbrev-ref HEAD`, `git rev-parse HEAD`.
-   Reduce the remote to `<host>/<owner>/<name>` (drop `git@`, `https://`, `.git`).
-2. Call `search` with `q=<name>`. Results of kind `resource` have ids of the form `resource:<id>`: the resource id is
-   the part after `resource:`. Or call `resources` with `type=code` and `q=<name>`.
-3. Pick the resource whose label or technical name matches `<owner>/<name>` (case-insensitive). If several still match,
-   ask the user which one.
-4. No match: tell the user this repository is not in Dwaar. Call `connections`: with no source-control connection, use
+1. Read the current version: `git rev-parse --abbrev-ref HEAD`, `git rev-parse HEAD`.
+2. Resolve the repository with the `dwaar-project-scope` skill (steps 1 and 2): `resources` with `remote=<git remote>`
+   is an exact match; the folder-name search is the fallback. If several still match, ask the user which one.
+3. No match: tell the user this repository is not in Dwaar. Call `connections`: with no source-control connection, use
    `dwaar-connect` to connect one; with one, the repository is outside its discovery scope or discovery has not run
    since it was created, so link the connection at `<console>/integrations/<provider id>`. Stop here.
 

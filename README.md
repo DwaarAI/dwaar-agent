@@ -6,8 +6,13 @@ and lists what is wrong with it in one place. This repository connects your codi
 - **The MCP server** `https://console.stg.dwaar.ai/mcp` (console `https://console.stg.dwaar.ai`): findings,
   resources, components, products, scans and connections from chat, and rescans to prove a fix. The agent signs in as
   you, in your browser, and can never do more than your role allows.
-- **Two skills**: `dwaar-connect` (install, sign in, connect source control, first findings) and
-  `dwaar-security-review` (the findings of the repository you are in, their fixes, and a rescan).
+- **Three skills**: `dwaar-connect` (install, sign in, connect source control, first findings),
+  `dwaar-project-scope` (answers default to the repository you are in; say "all" for the whole
+  organization) and `dwaar-security-review` (the findings of the repository you are in, their
+  fixes, and a rescan).
+- **A Claude Code hook** (`hooks/`): at session start it tells the agent the folder's git remote, so Dwaar questions
+  are scoped to this repository without asking. Other agents get the same default from the MCP server's instructions
+  and the skill.
 
 The fastest path: paste `Connect me to Dwaar (docs.dwaar.ai)` into your agent. Or install by hand below. Full guide:
 [Connect a coding agent](https://docs.dwaar.ai/console/getting-started/coding-agents).
