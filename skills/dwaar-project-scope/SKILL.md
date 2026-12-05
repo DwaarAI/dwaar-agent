@@ -31,9 +31,9 @@ Run these in the folder you work in. A failing command means "not present", not 
 
 1. **Exact match**: `resources` with `remote=<remote>`. The server canonicalises any URL spelling (https, ssh,
    `git@host:owner/repo.git`), so pass it as git prints it.
-2. **Fallback by name**, only if the exact match found nothing (no remote, or a remote Dwaar does not know): `search`
-   with `q=<name>`. Keep results of kind `resource` whose label or hint ends with `/<name>` (case-insensitive). One: use
-   it. Several: ask. None: go to 3.
+2. **Fallback by name**, only if the exact match found nothing (no remote, or a remote Dwaar does not know):
+   `resources` with `type=code`, `kind=repo` and `q=<name>`, so images and packages with the same name never match.
+   Keep rows whose `technicalName` ends with `/<name>` (case-insensitive). One: use it. Several: ask. None: go to 3.
 3. **Nothing found**: say "This folder (`<remote or name>`) is not in Dwaar, so this is the whole organization", then
    answer unscoped. Offer the `dwaar-connect` skill when `connections` shows no source-control connection.
 

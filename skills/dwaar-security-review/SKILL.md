@@ -24,7 +24,7 @@ answer 401, use the `dwaar-connect` skill first.
 
 1. Read the current version: `git rev-parse --abbrev-ref HEAD`, `git rev-parse HEAD`.
 2. Resolve the repository with the `dwaar-project-scope` skill (steps 1 and 2): `resources` with `remote=<git remote>`
-   is an exact match; the folder-name search is the fallback. If several still match, ask the user which one.
+   is an exact match; the folder-name lookup (code repositories only) is the fallback. If several still match, ask the user which one.
 3. No match: tell the user this repository is not in Dwaar. Call `connections`: with no source-control connection, use
    `dwaar-connect` to connect one; with one, the repository is outside its discovery scope or discovery has not run
    since it was created, so link the connection at `<console>/integrations/<provider id>`. Stop here.
