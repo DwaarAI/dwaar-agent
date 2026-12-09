@@ -29,7 +29,7 @@ the shared one: the plugin carries the shared address.
 
 ## 1. Check the tools
 
-Look for the Dwaar tools: `session`, `search`, `overview`, `orgs`, `products`, `product`, `resources`, `resource`,
+Look for the Dwaar tools: `session`, `search`, `overview`, `trends`, `orgs`, `products`, `product`, `resources`, `resource`,
 `components`, `component`, `findings`, `finding`, `findingCounts`, `scans`, `scan`, `providers`, `discoveryJobs`,
 `connections`, and with write access `rescanResource`, `retryScan`, `cancelScan`, `syncConnection`. Your agent may show
 them with a prefix for the server (for example `mcp__plugin_dwaar_dwaar__session` after the Claude Code plugin install,
@@ -100,7 +100,8 @@ revoke it in `<console>` › Settings › API.
 ## 4. Confirm the connection
 
 1. Call `session`. Greet the user by name and name their tenant. `tenant.isEmpty` says whether anything is connected yet.
-2. Call `overview` for the picture: findings by severity, the most urgent ones, coverage per resource type.
+2. Call `overview` for the picture: product grades, coverage per resource type, next actions. Call `trends` for open
+   findings by severity and how they changed.
 3. Tenant empty, or no resources: go to step 5. Otherwise go to step 6.
 
 ## 5. Connect source control (browser)
